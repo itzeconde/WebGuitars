@@ -8,7 +8,7 @@ export default function Guitar({ guitar, addGuitar }) {
                 </div>
                 <div className="col-8">
                     <h3 className="text-black fs-4 fw-bold text-uppercase">{ guitar.nombre }</h3>
-                    <p>{ guitar.descipcion }</p>
+                    <p>{ guitar.descripcion }</p>
                     <p className="fw-black text-primary fs-3">${ guitar.precio }</p>
                     <button 
                    

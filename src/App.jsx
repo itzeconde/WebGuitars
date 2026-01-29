@@ -2,12 +2,15 @@ import Header from "./components/Header"
 import Guitar from "./components/Guitar"
 import Footer from "./components/Footer"
 import { db } from "./data/guitarras.js"
-import { useState } from "react"
+import { useEffect, useState } from "react"
 
 function App() {
+  const cartStorange =localStorage.getItem('cart')
+  const initialCart = cartStorange? JSON.parse(cartStorange):[]
+                      
 
   const [guitars, setGuitars] = useState(db)
-  const [cart, setCart] = useState([])
+  const [cart, setCart] = useState(initialCart)
 
   const addGuitar = (guitar) => {
     console.log('recibe guitarra', guitar.nombre)
@@ -54,6 +57,9 @@ function App() {
     setCart([])
 
   }
+  useEffect(() => {
+    localStorage.setItem('cart', JSON.stringify(cart))
+  },[cart])
 
   return (
     <>

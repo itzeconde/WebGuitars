@@ -10,29 +10,61 @@ function App() {
   const [cart, setCart] = useState([])
 
   const addGuitar = (guitar) => {
-    console.log('recibe guitarra',guitar.nombre)
+    console.log('recibe guitarra', guitar.nombre)
     const idExist = cart.findIndex(g => g.id === guitar.id)
-    if (idExist === -1){
+    if (idExist === -1) {
       const newCart = [...cart]
       newCart.push({
         ...guitar,
-        cantidad : 1
-      
+        cantidad: 1
+
       })
       setCart(newCart)
-    } else{
+    } else {
       const newCart = [...cart]
       newCart[idExist].cantidad++
       setCart(newCart)
 
     }
   }
+  const addOne = (id) => {
+
+    const idxGuitar = cart.findIndex(g => g.id === id)
+    const newCart = [...cart]
+    newCart[idxGuitar].cantidad++
+    setCart(newCart)
+  }
+
+  const lessOne = (id) => {
+    const idxGuitar = cart.findIndex(g => g.id === id)
+    const newCart = [...cart]
+    newCart[idxGuitar].cantidad--
+    setCart(newCart)
+
+  }
+
+  const removeGuitar = (id) => {
+    const newCart = cart.filter(g => g.id !== id)
+    setCart(newCart)
+  }
+
+  const clearCart = () => {
+    setCart([])
+
+  }
 
   return (
     <>
       <Header
-      cart = {cart}
-       />
+        cart={cart}
+        guitar={guitars[3]}
+        addGuitar={addGuitar}
+        addOne={addOne}
+        lessOne={lessOne}
+        removeGuitar={removeGuitar}
+        clearCart={clearCart}
+
+      />
 
 
       <main className="container-xl mt-5">

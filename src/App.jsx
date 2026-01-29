@@ -31,6 +31,7 @@ function App() {
 
     const idxGuitar = cart.findIndex(g => g.id === id)
     const newCart = [...cart]
+    if (newCart[idxGuitar].cantidad < 10 )
     newCart[idxGuitar].cantidad++
     setCart(newCart)
   }
@@ -38,7 +39,8 @@ function App() {
   const lessOne = (id) => {
     const idxGuitar = cart.findIndex(g => g.id === id)
     const newCart = [...cart]
-    newCart[idxGuitar].cantidad--
+    if (newCart[idxGuitar].cantidad > 1)
+      newCart[idxGuitar].cantidad--
     setCart(newCart)
 
   }

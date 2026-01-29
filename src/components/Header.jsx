@@ -1,6 +1,6 @@
 import { useMemo } from "react"
 
-export default function Header({ cart, guitar, addGuitar, addOne, lessOne, removeGuitar,clearCart }) {
+export default function Header({ cart, guitar, addGuitar, addOne, lessOne, removeGuitar, clearCart }) {
 
     const isEmpty = useMemo(() => cart.length === 0, [cart])
     const total = useMemo(
@@ -55,13 +55,14 @@ export default function Header({ cart, guitar, addGuitar, addOne, lessOne, remov
                                                                     </td>
                                                                     <td className="flex align-items-start gap-4">
                                                                         <button
+                                                                            onClick={() => lessOne(guitar.id)}
                                                                             type="button"
                                                                             className="btn btn-dark"
                                                                         >
                                                                             -
                                                                         </button>
                                                                         {guitar.cantidad}
-                                                        
+
                                                                         <button
                                                                             onClick={() => addOne(guitar.id)}
                                                                             type="button"
@@ -86,9 +87,9 @@ export default function Header({ cart, guitar, addGuitar, addOne, lessOne, remov
                                                 </table>
 
                                                 <p className="text-end">Total pagar: <span className="fw-bold">${total}</span></p>
-                                                <button 
-                                                onClick={clearCart}
-                                                className="btn btn-dark w-100 mt-3 p-2">Vaciar Carrito</button>
+                                                <button
+                                                    onClick={clearCart}
+                                                    className="btn btn-dark w-100 mt-3 p-2">Vaciar Carrito</button>
                                             </>
 
                                         )
